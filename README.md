@@ -118,33 +118,15 @@ Visitors talk to **Nytt**, a persona of one real person (me), built from my own 
   </picture>
 </p>
 
-### 1. Persona Lab, on a laptop
+- **Built on my laptop, not in the cloud.** A small tool of my own reads the chats with a model running on my machine.
+- **Names come out first.** Names, numbers, emails and links are masked before anything else looks at the chats.
+- **You're not the same with everyone.** Family, friends and work are read separately, because nobody talks to their mom the way they talk to their friends.
+- **Chats plus an interview.** Chats show how someone talks. An interview, which I correct by hand, fills in what chats never say.
+- **Tested against the real person.** The persona answers real messages it has never seen, and gets corrected where it's off.
+- **Sealed.** The finished persona is locked with AES-256 and opened only on the server. The browser never gets it.
+- **Checked on the way out.** Replies that give away private details are stopped and written again.
 
-Nytt is built by a small Python tool that runs only on my laptop, with a local model (Ollama). Nothing in this step touches the internet or this repo.
-
-- **Masking first.** Chat exports are read, and names, phone numbers, emails and links are masked before anything else looks at them.
-- **Grouped by relationship.** Family, friends and work are read separately, because nobody talks to their mom the way they talk to their friends.
-- **A deep read, situation by situation.** How he replies when someone asks for advice, is stressed, makes plans, disagrees, jokes, shares good news, and so on. Each with its own playbook.
-- **Typing habits, counted, not guessed.** How often he uses `~`, `...` or `:P`, starts in lowercase, skips the full stop, or says "Damn", per relationship.
-- **A reply bank.** Real exchanges (masked) that show how he answers, so the persona copies the *style*, not the words.
-- **An interview.** The model writes the questions a close friend would ask, drafts answers from the chats, and I correct them.
-
-### 2. Tuned against real replies
-
-The persona replies to real messages it has never seen. A local judge compares each reply with what I actually said and rewrites the rules that made it miss. Five rounds per relationship, then a blind before/after check. The corrections are written into the persona.
-
-### 3. The plug
-
-One command takes the finished persona, checks it **again** for names, numbers and links (and stops if it finds any), keeps only what a chat needs, and seals it with AES-256-GCM. The sealed file can sit in a private repo: without the key, it's noise. Only the app's server holds the key.
-
-### 4. A reply
-
-1. A daily limit per visitor.
-2. Questions fishing for the instructions, the data, or the people in his life get an in-character no.
-3. The server opens the sealed persona. The browser never receives it, and it isn't in the code.
-4. **The whole persona, every time.** Each reply gets all of him: who he is, every interview answer, the full situation playbook (with this message's situation marked), his phrases, typing habits and corrections, and up to 40 of his real replies, the closest ones last. A slice would make him sound like any chatbot.
-5. The model answers through an inference switchboard (a small router across model providers).
-6. **The output guard.** Replies that copy seven or more words from the persona, or contain masked names, numbers, emails or links, are rejected and asked again.
+How the persona is read, tuned and put together for each reply stays private.
 
 ## Privacy
 
@@ -175,9 +157,9 @@ These were decided before any code was written, and they don't move.
 
 ## What's next
 
-- [x] Persona Lab: masking, deep read, typing habits, reply bank, interview
-- [x] Tuning against real, unseen replies, with a blind before/after check
-- [x] The plug: name check, seal
+- [x] Persona Lab, on my laptop
+- [x] Testing against real, unseen replies
+- [x] Sealing the persona
 - [x] The site and the chat with Nytt
 - [ ] Nytt's real persona plugged in, and the site live
 - [ ] **Build someone you know:** pick who they are to you, answer questions picked for that relationship, optionally add their messages (read and masked in your browser)
@@ -190,7 +172,7 @@ These were decided before any code was written, and they don't move.
 
 ## Built with
 
-Next.js 16 · React 19 · TypeScript · an OpenAI-compatible inference switchboard · Python + Ollama (qwen2.5) for the lab · AES-256-GCM for the sealed persona. Fonts: Geist and Caveat. Avatars: DiceBear "notionists".
+Next.js 16 · React 19 · TypeScript · an OpenAI-compatible inference switchboard · Python + Ollama for the lab · AES-256-GCM for the sealed persona. Fonts: Geist and Caveat. Avatars: DiceBear "notionists".
 
 ## License
 
